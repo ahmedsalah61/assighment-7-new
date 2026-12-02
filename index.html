@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What's For Dinner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="./css/bootstrap.min.css" />
+  <link rel="stylesheet" href="./css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="site-header  bg-white">
+    <div class="container header-inner d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-logo rounded-circle d-grid text-white" aria-hidden="true">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div>
+          <h1 class="brand-title mb-0">What's For Dinner</h1>
+          <p class="brand-sub mb-0">Your daily meal inspiration</p>
+        </div>
+      </div>
+
+      <nav class="d-flex align-items-center gap-1">
+        <button class="icon-btn btn position-relative" id="btn-saved" title="Saved recipes" aria-label="Saved recipes">
+          <i class="fa-solid fa-bookmark"></i>
+          <span class="count-badge badge rounded-pill" id="saved-count" hidden>0</span>
+        </button>
+        <button class="icon-btn btn" id="btn-history" title="History" aria-label="History">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </button>
+        <button class="icon-btn btn" id="btn-settings" title="Settings" aria-label="Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+<div class="avatar-pill rounded-circle overflow-hidden ms-2" title="Profile" style="width: 40px; height: 40px;">
+  <img src="images/avatar-4 (1).jpg" alt="Profile" class="w-100 h-100 object-fit-cover" />
+</div>      </nav>
+    </div>
+  </header>
+
+  
+  <main class="container main-wrap">
+    <article class="recipe-card bg-white shadow-lg" id="recipe-card">
+
+      
+      <div class="recipe-media position-relative overflow-hidden">
+        <img id="recipe-img" class="w-100 h-100 object-fit-cover" src="" alt="" />
+
+        <div class="rating-pill position-absolute d-flex align-items-center gap-2 rounded-pill bg-white shadow">
+          <i class="fa-solid fa-star text-warning"></i>
+          <strong id="rating">4.7</strong>
+          <span id="reviews">(312 reviews)</span>
+        </div>
+
+        <div class="stats-card position-absolute bg-white rounded-4 shadow-lg text-center">
+          <div class="stat">
+            <i class="fa-solid fa-clock" style="color:#e8590c"></i>
+            <span class="stat-label">Prep Time</span>
+            <strong id="prep">15 min</strong>
+          </div>
+          <div class="stat">
+            <i class="fa-solid fa-fire-burner" style="color:#e03131"></i>
+            <span class="stat-label">Cook Time</span>
+            <strong id="cook">25 min</strong>
+          </div>
+          <div class="stat">
+            <i class="fa-solid fa-user-group" style="color:#3b82f6"></i>
+            <span class="stat-label">Servings</span>
+            <strong id="servings">4 people</strong>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="recipe-body d-flex flex-column">
+        <div class="recipe-scroll flex-grow-1 overflow-y-auto">
+          <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <div class="d-flex gap-2 mb-3">
+                <span class="badge tag" id="tag-diff">Intermediate</span>
+                <span class="badge tag tag-cat" id="tag-cat">Asian</span>
+              </div>
+              <h2 id="title" class="recipe-title">Thai Green Curry</h2>
+              <p class="desc" id="desc">Vibrant and aromatic curry with vegetables and coconut milk</p>
+            </div>
+            <div class="head-actions d-flex gap-2">
+              <button class="sq-btn btn" id="btn-bookmark" title="Save recipe" aria-label="Save recipe" aria-pressed="false">
+                <i class="fa-solid fa-bookmark"></i>
+              </button>
+              <button class="sq-btn btn" id="btn-share" title="Share recipe" aria-label="Share recipe">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="warning d-flex align-items-center gap-3" id="warning" hidden>
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <strong>Extended Preparation Time</strong>
+              <p class="mb-0">This recipe requires more than 45 minutes to prepare. Plan accordingly!</p>
+            </div>
+          </div>
+
+          
+          <ul class="nav nav-underline recipe-tabs" role="tablist" id="tabs">
+            <li class="nav-item"><button class="nav-link active" role="tab" data-tab="ingredients"><i class="fa-solid fa-list-ul"></i> Ingredients</button></li>
+            <li class="nav-item"><button class="nav-link" role="tab" data-tab="instructions"><i class="fa-solid fa-book-open"></i> Instructions</button></li>
+            <li class="nav-item"><button class="nav-link" role="tab" data-tab="nutrition"><i class="fa-solid fa-chart-pie"></i> Nutrition</button></li>
+            <li class="nav-item"><button class="nav-link" role="tab" data-tab="tips"><i class="fa-regular fa-lightbulb"></i> Chef's Tips</button></li>
+          </ul>
+
+          <section class="panel" id="panel"></section>
+        </div>
+
+        <div class="recipe-footer">
+          <button class="btn primary-btn" id="btn-next">
+            <i class="fa-solid fa-rotate"></i>
+            Try Another Recipe
+          </button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+ 
+  <dialog class="drawer drawer-end" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <h3 class="drawer-title" id="drawer-title"></h3>
+      <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </dialog>
+
+  <div class="toast-pop" id="toast" role="status"></div>
+
+  <script src="./js/bootstrap.bundle.min.js"></script>
+  <script src="./js/fontawesome-all.min.js"></script>
+  <script src="./js/index.js"></script>
+</body>
+</html>
